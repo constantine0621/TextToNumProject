@@ -59,45 +59,4 @@ public enum NumbersGPT {
         if (word == null) return null;
         return LOOKUP.get(word.toUpperCase());
     }
-
-    // --- Translation helper ---
-    public static int translateString(String word) {
-        NumbersGPT n = fromString(word);
-        if (n == null) {
-            throw new IllegalArgumentException("Unknown number word: " + word);
-        }
-        return n.getValue();
-    }
-
-    // --- Main parsing logic ---
-    public static int getNumInt(String[] input) {
-        int total = 0;
-        int current = 0;
-
-        for (String raw : input) {
-            if (raw == null || raw.isBlank()) continue;
-
-            // Handle hyphenated words (e.g., "twenty-one")
-            String[] parts = raw.replace("-", " ").toUpperCase().split("\\s+");
-            for (String word : parts) {
-                if (word.equals("AND")) continue; // Ignore 'and' gracefully
-
-                int value = translateString(word);
-
-                // Handle magnitude words
-                if (value == 100) {
-                    current *= 100;
-                } else if (value == 1_000) {
-                    total += current * 1_000;
-                    current = 0;
-                } else if (value == 1_000_000) {
-                    total += current * 1_000_000;
-                    current = 0;
-                } else {
-                    current += value;
-                }
-            }
-        }
-        return total + current;
-    }
 }

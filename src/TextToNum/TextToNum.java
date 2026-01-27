@@ -9,7 +9,7 @@ public class TextToNum {
         System.out.println("Enter a number in text form: ");
         String[] input = scanner.nextLine().split(" ");
         while(!input[0].equals("exit")) {
-            System.out.println(NumbersGPT.getNumInt(input));
+            System.out.println(NumberTranslator.getNumInt(input));
             input = scanner.nextLine().split(" ");
         }
     }
